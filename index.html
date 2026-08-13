@@ -269,7 +269,7 @@
 
   <!-- BARRA DO TOPO -->
   <div class="topbar" role="banner">
-    ⚡ Oferta por tempo limitado: <span>Bônus exclusivos inclusos hoje</span>
+    ⚡ Oferta válida somente até amanhã, <span id="data-urgencia"></span> · ⏳ Encerra em <span id="relogio-urgencia" style="font-weight:700">15:00</span>
   </div>
 
   <!-- HERO SECTION (CENTRALIZADA NO MOBILE) -->
@@ -279,15 +279,43 @@
         <div class="hero__copy">
           <div class="hero__badge">Crescer Baby · Kit Completo com +70 Guias Visuais</div>
           <h1>
-            <span class="num-highlight">+70 Guias Visuais</span> para Saber Quando um Atraso é <em>Esperado</em> — e Quando Procurar Ajuda
+            <span class="num-highlight">+70 Guias Visuais</span> do Desenvolvimento no seu Celular — veja em segundos se o seu filho está <em>no caminho certo</em>
           </h1>
           <p class="hero__sub">
-            Menos dúvida, mais clareza: descubra os sinais de cada fase do desenvolvimento (0 a 6 anos) e saiba, em segundos, se é só o tempo do seu filho ou se é hora de agir.
+            Selecione a idade do seu filho e veja na hora os marcos esperados e os sinais de alerta — de 0 a 6 anos — sem precisar pesquisar no Google de madrugada.
           </p>
           
-          <!-- BOTÃO CTA VERDE DE ALTA CONVERSÃO -->
+          <!-- VIDEO DEMONSTRATIVO DO WEB APP -->
+          <div id="video-wrap" style="position:relative;display:inline-block;margin:16px auto;display:block;text-align:center;">
+            <video
+              id="demo-video"
+              src="HOOK-MINI-APP-A.webm"
+              autoplay
+              muted
+              loop
+              playsinline
+              style="width:auto;max-height:320px;border-radius:16px;display:block;margin:0 auto;"
+            ></video>
+            <button
+              id="btn-mute"
+              onclick="toggleMute()"
+              style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.55);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:#fff;backdrop-filter:blur(4px);"
+              title="Ativar som"
+            >🔇</button>
+          </div>
+          <script>
+            function toggleMute() {
+              var v = document.getElementById('demo-video');
+              var b = document.getElementById('btn-mute');
+              v.muted = !v.muted;
+              b.textContent = v.muted ? '🔇' : '🔊';
+            }
+          </script>
+
+          <!-- BOTAO CTA VERDE DE ALTA CONVERSAO -->
           <a href="https://pay.cakto.com.br/3c6ymz4_1014546" class="btn-cta" id="cta-hero">
-            GARANTIR MEU KIT AGORA
+            GARANTIR MEU ACESSO
+            <small>R$ 19,90</small>
           </a>
 
           <div class="trust-badges">
@@ -526,7 +554,8 @@
 
           <!-- BOTÃO CTA VERDE DE 1 LINHA LIMPO -->
           <a href="https://pay.cakto.com.br/3c6ymz4_1014546" class="btn-cta" id="cta-oferta" style="width:100%">
-            GARANTIR MEU KIT AGORA
+            GARANTIR MEU ACESSO
+            <small>R$ 19,90</small>
           </a>
 
           <!-- SELOS DE CONFIANÇA EM LINHA HORIZONTAL -->
@@ -677,6 +706,27 @@
         else if (!shouldShow && shown) { sticky.classList.remove('show'); shown = false; }
       }
       window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    /* DATA DINAMICA (AMANHA) + RELOGIO REGRESSIVO */
+    (function() {
+      var amanha = new Date();
+      amanha.setDate(amanha.getDate() + 1);
+      var dia = String(amanha.getDate()).padStart(2, '0');
+      var mes = String(amanha.getMonth() + 1).padStart(2, '0');
+      var dataEl = document.getElementById('data-urgencia');
+      if (dataEl) dataEl.textContent = dia + '/' + mes;
+
+      var segundos = 15 * 60;
+      var relogioEl = document.getElementById('relogio-urgencia');
+      function tick() {
+        var m = Math.floor(segundos / 60);
+        var s = segundos % 60;
+        if (relogioEl) relogioEl.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+        if (segundos > 0) { segundos--; } else { segundos = 15 * 60; }
+      }
+      setInterval(tick, 1000);
+      tick();
     })();
   </script>
 </body>
