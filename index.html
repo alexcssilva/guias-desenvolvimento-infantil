@@ -268,6 +268,11 @@
       .hero__img-wrap .desktop-video-container{position:relative;display:inline-block}
       .hero__img-wrap video{max-height:520px;width:auto;max-width:100%;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.12);display:block}
     }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+    .scroll-indicator:hover { transform: translateY(2px); }
   </style>
 </head>
 
@@ -283,7 +288,7 @@
     <div class="container">
       <div class="hero__inner">
         <div class="hero__copy">
-          <div class="hero__badge">Crescer Baby · Kit Completo com +70 Guias Visuais</div>
+          <div class="hero__badge">⭐ ⭐ ⭐ ⭐ ⭐ <span><strong>+4.850 mães</strong> já estão acompanhando no celular</span></div>
           <h1>
             <span class="num-highlight">+70 Guias Visuais</span> do Desenvolvimento no seu Celular — veja em segundos se o seu filho está <em>no caminho certo</em>
           </h1>
@@ -336,9 +341,15 @@
 
           <div class="trust-badges">
             <span>🔒 Compra 100% Segura</span>
-            <span>⚡ Acesso Imediato</span>
-            <span>💳 Pix, Cartão ou Boleto</span>
+            <span>📩 Envio imediato via E-mail e WhatsApp</span>
+            <span>💳 Pix ou Cartão</span>
           </div>
+
+          <!-- INDICADOR VISUAL DE SCROLL (PROVOCA A ROLAGEM) -->
+          <a href="#recebe" class="scroll-indicator" style="display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:13px;font-weight:700;color:var(--primary);text-decoration:none;background:rgba(194,24,91,0.06);padding:8px 16px;border-radius:20px;transition:transform 0.2s ease;">
+            <span>Veja os 70+ Guias inclusos no kit</span>
+            <span style="font-size:16px;animation:bounce 1.5s infinite;">👇</span>
+          </a>
         </div>
 
         <!-- VIDEO DEMO DO PRODUTO NO DESKTOP (SUBSTITUI MOCKUP) -->
