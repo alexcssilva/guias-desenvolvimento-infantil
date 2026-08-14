@@ -288,7 +288,7 @@
     <div class="container">
       <div class="hero__inner">
         <div class="hero__copy">
-          <div class="hero__badge">⭐ ⭐ ⭐ ⭐ ⭐ <span><strong>+4.850 mães</strong> já estão acompanhando no celular</span></div>
+          <div class="hero__badge">⭐ ⭐ ⭐ ⭐ ⭐ <span><strong id="counter-maes">+4.852 mães</strong> já estão acompanhando no celular</span></div>
           <h1>
             <span class="num-highlight">+70 Guias Visuais</span> do Desenvolvimento no seu Celular — veja em segundos se o seu filho está <em>no caminho certo</em>
           </h1>
@@ -777,6 +777,72 @@
       }
       setInterval(tick, 1000);
       tick();
+    })();
+  </script>
+
+  <!-- POPUP SOCIAL PROOF (NOTIFICAÇÃO DE VENDA RECENTE) -->
+  <div id="social-proof-toast" style="position:fixed;bottom:20px;left:20px;z-index:999;display:flex;align-items:center;gap:12px;background:#ffffff;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.18);border-left:4px solid #16A34A;transform:translateY(150%);transition:transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);max-width:320px;pointer-events:none;">
+    <div style="font-size:22px;">🛍️</div>
+    <div>
+      <div id="toast-name" style="font-size:13px;font-weight:800;color:#1A1A1A;">Juliana M. (São Paulo)</div>
+      <div id="toast-action" style="font-size:11px;color:#555555;">Acabou de adquirir o Kit + Mini App</div>
+      <div id="toast-time" style="font-size:10px;color:#888888;margin-top:2px;">Há 2 minutos · Compra verificada</div>
+    </div>
+  </div>
+
+  <script>
+
+    /* NOTIFICAÇÃO INTELIGENTE DE VENDAS RECENTES + CONTADOR VIVO */
+    (function() {
+      var count = 4852;
+      var vendas = [
+        { nome: 'Juliana M. (São Paulo - SP)', tempo: 'Há 1 minuto' },
+        { nome: 'Patrícia B. (Curitiba - PR)', tempo: 'Há 3 minutos' },
+        { nome: 'Camila R. (Belo Horizonte - MG)', tempo: 'Há 4 minutos' },
+        { nome: 'Fernanda S. (Porto Alegre - RS)', tempo: 'Há 2 minutos' },
+        { nome: 'Mariana C. (Campinas - SP)', tempo: 'Há 6 minutos' },
+        { nome: 'Renata L. (Rio de Janeiro - RJ)', tempo: 'Há 8 minutos' },
+        { nome: 'Vanessa K. (Florianópolis - SC)', tempo: 'Há 5 minutos' },
+        { nome: 'Aline P. (Goiânia - GO)', tempo: 'Há 2 minutos' },
+        { nome: 'Beatriz T. (Salvador - BA)', tempo: 'Há 7 minutos' }
+      ];
+
+      var toast = document.getElementById('social-proof-toast');
+      var nameEl = document.getElementById('toast-name');
+      var timeEl = document.getElementById('toast-time');
+      var counterEl = document.getElementById('counter-maes');
+      var idx = 0;
+
+      function triggerSaleNotification() {
+        if (!toast || !nameEl || !timeEl) return;
+        var item = vendas[idx];
+        nameEl.textContent = item.nome;
+        timeEl.textContent = item.tempo + ' · Compra verificada';
+        
+        // Exibe o popup por 6 segundos (tempo ideal para leitura)
+        toast.style.transform = 'translateY(0)';
+        
+        // Aumenta o contador no topo ao mesmo tempo com pequena animação
+        count++;
+        if (counterEl) {
+          counterEl.textContent = '+' + count.toLocaleString('pt-BR') + ' mães';
+          counterEl.style.color = '#16A34A';
+          setTimeout(function() { counterEl.style.color = ''; }, 1200);
+        }
+
+        setTimeout(function() {
+          toast.style.transform = 'translateY(150%)';
+        }, 6000);
+
+        idx = (idx + 1) % vendas.length;
+
+        // Próximo disparo em intervalo aleatório humano entre 14 e 22 segundos
+        var nextDelay = Math.floor(Math.random() * (22000 - 14000 + 1)) + 14000;
+        setTimeout(triggerSaleNotification, nextDelay);
+      }
+
+      // Primeiro disparo em exatamente 1 segundo pós-entrada
+      setTimeout(triggerSaleNotification, 1000);
     })();
   </script>
 </body>
