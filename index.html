@@ -83,7 +83,7 @@
     .hero__sub{font-size:clamp(15px, 4.2vw, 18px);color:#4A4A4A;line-height:1.65;margin-bottom:28px;max-width:640px}
     
     /* MOCKUP DO PRODUTO (MOLDURA COM BORDA BRANCA E FUNDO DO SITE) */
-    .hero__img-wrap{width:100%;max-width:440px;margin:0 auto;background:transparent;padding:0;border-radius:0;border:none;box-shadow:none}
+    .hero__img-wrap{display:none;width:100%;max-width:440px;margin:0 auto;background:transparent;padding:0;border-radius:0;border:none;box-shadow:none}
     .hero__img{width:100%;height:auto;display:block;border-radius:10px}
 
     /* === BOTÃO CTA DE ALTA CONVERSÃO (VERDE CHECKOUT) === */
@@ -699,7 +699,8 @@
   <!-- STICKY CTA MOBILE -->
   <div class="sticky-cta" id="sticky-cta" role="complementary" aria-label="Oferta fixada">
     <a href="https://pay.cakto.com.br/3c6ymz4_1014546" class="btn-cta">
-      GARANTIR MEU KIT AGORA — R$ 19,90
+      GARANTIR MEU ACESSO
+      <small>R$ 19,90</small>
     </a>
   </div>
 
@@ -723,15 +724,23 @@
     (function() {
       var sticky = document.getElementById('sticky-cta');
       var oferta = document.getElementById('oferta');
-      var shown = false;
+      var heroCta = document.getElementById('cta-hero');
       function onScroll() {
-        var scrollY = window.scrollY || window.pageYOffset;
-        var ofertaTop = oferta ? oferta.getBoundingClientRect().top + scrollY - window.innerHeight : Infinity;
-        var shouldShow = scrollY > 300 && scrollY < ofertaTop;
-        if (shouldShow && !shown) { sticky.classList.add('show'); shown = true; }
-        else if (!shouldShow && shown) { sticky.classList.remove('show'); shown = false; }
+        if (!sticky) return;
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        var heroCtaBottom = heroCta ? (heroCta.getBoundingClientRect().bottom + scrollY) : 350;
+        var ofertaRect = oferta ? oferta.getBoundingClientRect() : null;
+        var isNearOferta = ofertaRect && (ofertaRect.top < window.innerHeight && ofertaRect.bottom > 0);
+        
+        if (scrollY > heroCtaBottom && !isNearOferta) {
+          sticky.classList.add('show');
+        } else {
+          sticky.classList.remove('show');
+        }
       }
       window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
     })();
 
     /* DATA DINAMICA (AMANHA) + RELOGIO REGRESSIVO */
